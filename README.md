@@ -35,6 +35,16 @@ The slot's material is replaced, including its original appearance. Try it on a 
 - Intended for PC experiments, including VRChat authoring. The shader includes stereo setup macros. Headset stereo, VRChat mirrors, avatar upload, runtime optimizers and platform fallback shaders have not been certified. Test your actual avatar in the client. Unity Editor code runs only during authoring.
 - If using on clothing, use a separate material slot for the window. There is no automatic conversion of lilToon or Poiyomi materials. This project does not contain avatar or outfit assets.
 
+## From the studio · 星幕 / Starfall
+
+O3Window grew out of a costume experiment at Orlando. We wanted a band of light to stay continuous when a skirt folded in front of a cape. In the studio test we gave the outer skirt and the cape of **Starfall**, our VRChat outfit, their own material slots and assigned the same O3Window/Photo material to both. The dark ruffles and the waist stayed on their original materials.
+
+Try this with a duplicate outfit first. Select only the intended slots. Hair can also act as a window, but a material that relies on alpha cards will lose its cutout when replaced by this opaque shader.
+
+[Watch the original Starfall cape on YouTube](https://www.youtube.com/watch?v=VUBiSCVAI7Y) · [Orlando on BOOTH](https://orlando.booth.pm/)
+
+The linked film shows Starfall's original panoramic sky shader. This free project uses a flat picture plane. The outfit, avatar, video and promotional star field are separate works and are not distributed with the MIT sample.
+
 ## Source and permission
 
 [Shader](Assets/O3Window/O3Window.shader) · [Editor tool](Assets/O3Window/Editor/O3WindowPanel.cs) · [Tests](Tests/O3WindowCheck.cs)
