@@ -39,6 +39,10 @@ The slot's material is replaced, including its original appearance. Try it on a 
 
 ## From the studio · 星幕 / Starfall
 
+**Avatar** · [しなの（Shinano）1.02](https://booth.pm/ja/items/6106863) by ポンデロニウム研究所　/　**Outfit** · Starfall by Orlando
+
+![Starfall outfit, synchronized wide and detail views of the moving sky](docs/media/starfall.gif)
+
 O3Window grew out of a costume experiment at Orlando. We wanted a band of light to stay continuous when a skirt folded in front of a cape. In the studio test we gave the outer skirt and the cape of **Starfall**, our VRChat outfit, their own material slots and assigned the same O3Window/Photo material to both. The dark ruffles and the waist stayed on their original materials.
 
 Try this with a duplicate outfit first. Select only the intended slots. Hair can also act as a window, but a material that relies on alpha cards will lose its cutout when replaced by this opaque shader.

@@ -29,6 +29,10 @@
 
 ## 衣装试拍 · 星幕
 
+**展示底模**　[しなの（Shinano）1.02](https://booth.pm/ja/items/6106863)　/　ポンデロニウム研究所　　**衣装**　星幕 / Starfall　·　Orlando
+
+![星幕试装，左侧为全身，右侧为同机位的裙摆与披风近景](docs/media/starfall.gif)
+
 左边是 Orlando 的《星幕》原版，右边是 O3Window 试装。我们给裙面单独分了材质槽，让裙摆和身后的披风共用一片星云。束腰、金属链和黑色花边保留原材质。
 
 ![星幕原版与披风、裙面共用星空的改装版](docs/media/starfall.jpg)
