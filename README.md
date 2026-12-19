@@ -1,52 +1,52 @@
 # O3Window
 
-One picture behind many meshes. Turn a photo or illustration into a window that stays continuous across folds and separate objects in Unity.
+[简体中文](Documentation/ZH.md)　·　[日本語](Documentation/JA.md)　·　[English](README.en.md)　·　[自动选择语言的演示页](https://starrynightorlando.github.io/O3Window/)
 
-**[Download the Unity package](https://github.com/StarrynightOrlando/O3Window/releases/latest)** · [日本語](Documentation/JA.md) · [简体中文](Documentation/ZH.md) · [MIT](LICENSE)
+一张图片，几块形状不同的物体。把它们放在一起，像透过几扇窗看同一片风景。
 
-![Three independent folded panels showing the same lighthouse as the camera moves](Documentation/Orbit.gif)
+![绯红到亮蓝的星云横穿三块独立曲面](docs/media/window.jpg)
 
-The sun, horizon and lighthouse belong to one virtual plane. Only the three pieces of geometry in front of it are visible. The sample has three different pivots and no mesh UVs. The image is rendered by a single opaque shader pass. No second camera, RenderTexture, runtime scripts or external shader package is needed.
+**[下载 Unity 包](https://github.com/StarrynightOrlando/O3Window/releases/download/v0.1.0/O3Window-0.1.0.unitypackage)**　·　[完整 ZIP 与校验值](https://github.com/StarrynightOrlando/O3Window/releases/tag/v0.1.0)　·　[使用说明](Documentation/ZH.md)　·　[MIT](LICENSE)
 
-## Try it in a minute
+## 换一张自己的照片
 
-1. Import the full `.unitypackage` into a **Built-in Render Pipeline** project. Or copy `Assets/O3Window` and its folder meta file from this repository.
-2. Drag `Assets/O3Window/Samples/Tide.prefab` to an empty scene at the origin. Look towards +Z from (0, 0, -4). Orbit with a perspective camera.
-3. To replace the sample, select `Samples/Tide.mat` and drop a picture into **Picture**. All three panels update together. Duplicate the material first if you want to keep the example untouched.
+完整导入后，把 `Assets/O3Window/Samples/Tide.prefab` 放在场景原点。从 (0, 0, -4) 朝 +Z 看。选中同目录的 `Tide.mat`，把自己的照片从 Project 拖到 **Picture**。三块曲面会一起换图。
 
-## Put a picture on your own objects
+![Unity 实拍，灯塔从一扇窗移向另一扇，海平线跨过褶皱](Documentation/Orbit.gif)
 
-Import a PNG or JPEG as a normal **Default / 2D** texture. Face your meshes in Scene view. Open **Tools → O3Window**, drop the texture from Project into the picture box, then select the mesh objects together in Hierarchy. Pick the material slot and press **Fit & apply**. Only selected objects and that slot are edited. The tool fits a common rectangle to their combined world bounds, using the Scene camera's right and up directions by default. Refit if you change the arrangement or the desired front direction.
+看灯塔经过两块面板之间的空隙。三块网格的中心点不同，也没有 UV。它们共用同一张虚拟画面，彼此之间真正空着的地方仍然透底。
 
-The slot's material is replaced, including its original appearance. Try it on a duplicate first. Undo restores the old assignments. New material assets in `Assets/O3WindowMaterials` remain for reuse. To uninstall, restore those slots before removing O3Window and any unused generated materials.
+## 用在自己的模型上
 
-| Anchor | What happens |
+1. 把 PNG 或 JPEG 导入 Unity。在场景视图中正对物体，打开 **Tools → O3Window**，选择简体中文。
+2. 拖入图片，在层级里同时选中需要换图的网格物体。
+3. 核对材质槽，点击 **对齐并应用**。原材质会被替换，建议先在副本上试。Ctrl+Z 可以恢复原指派。
+
+| 想要的效果 | 定位方式 |
 | --- | --- |
-| World · shared | One material, one stationary picture. Pieces can move independently across the same image. Useful for a wall, moving slats and separated meshes. |
-| Move together | Each renderer gets a material with the same frame encoded in its own coordinates. Move or rotate the whole group as a rigid unit. If individual transforms change relative to one another, alignment can drift. |
+| 多块物体各自移动，透出同一张静止的画 | 世界固定。画面留在原位，适合独立移动的物体。 |
+| 把一组物体当作整体搬动或旋转 | 整体跟随。单独改变相对位置或根骨骼后可能需要重新对齐。 |
 
-**Zoom** magnifies the picture. **Depth** is measured in frame heights behind the center. **Pan** offsets the sampled area in image units. **Cover** fills the rectangle and **Contain** preserves the full picture at the fitted plane. Set **Outside picture** to Border instead of Mirror to see the actual edge. **Fold shading** preserves a little shape shading. Set it to zero to compare pixel alignment. The effect uses RGB only. Transparent cutouts and the original material's lighting are not composited.
+## 衣装试拍 · 星幕
 
-## Scope of 0.1.0
+左边是 Orlando 的《星幕》原版，右边是 O3Window 试装。我们给裙面单独分了材质槽，让裙摆和身后的披风共用一片星云。束腰、金属链和黑色花边保留原材质。
 
-- Tested in Unity 2022.3.22f1 on Windows D3D11, Built-in pipeline. See [reproduction steps](Tests/README.md). No URP, HDRP or Quest support is claimed.
-- This is a view through a moving silhouette onto one flat virtual picture. It cannot reconstruct the hidden sides of objects in a photo. Looking almost along the plane can reveal the picture boundary or mirrored repetitions. Holes between objects remain holes.
-- Keep the subjects in front of the virtual picture. World mode is fixed to the scene, including when the avatar walks away. Prefer it for independent motion. Follow mode relies on stable renderer frames. Avoid static batching, mesh combiners, sheared transform chains and independently moving renderer roots in this mode. Refit after merging. Skinned bounds can be larger than the visible mesh.
-- Intended for PC experiments, including VRChat authoring. The shader includes stereo setup macros. Headset stereo, VRChat mirrors, avatar upload, runtime optimizers and platform fallback shaders have not been certified. Test your actual avatar in the client. Unity Editor code runs only during authoring.
-- If using on clothing, use a separate material slot for the window. There is no automatic conversion of lilToon or Poiyomi materials. This project does not contain avatar or outfit assets.
+![星幕原版与披风、裙面共用星空的改装版](docs/media/starfall.jpg)
 
-## From the studio · 星幕 / Starfall
+![星空裙独立展示与全身搭配近景](docs/media/skirt.jpg)
 
-O3Window grew out of a costume experiment at Orlando. We wanted a band of light to stay continuous when a skirt folded in front of a cape. In the studio test we gave the outer skirt and the cape of **Starfall**, our VRChat outfit, their own material slots and assigned the same O3Window/Photo material to both. The dark ruffles and the waist stayed on their original materials.
+同一张图也能用在头发上。从左到右是原发色、只换后发和整头换色。当前版本是双面不透明着色器，依赖透明发片的发型会失去原来的镂空和描边。
 
-Try this with a duplicate outfit first. Select only the intended slots. Hair can also act as a window, but a material that relies on alpha cards will lose its cutout when replaced by this opaque shader.
+![信浓原发色、星空后发与全头星空](docs/media/hair.jpg)
 
-[Watch the original Starfall cape on YouTube](https://www.youtube.com/watch?v=VUBiSCVAI7Y) · [Orlando on BOOTH](https://orlando.booth.pm/)
+[观看《星幕》原版披风环绕视频](https://www.youtube.com/watch?v=VUBiSCVAI7Y)　·　[Orlando 的 BOOTH 店铺](https://orlando.booth.pm/)　·　[展示素材署名](docs/media/README.md)
 
-The linked film shows Starfall's original panoramic sky shader. This free project uses a flat picture plane. The outfit, avatar, video and promotional star field are separate works and are not distributed with the MIT sample.
+视频里原版披风用的是衣装专用全景着色器。O3Window 0.1.0 展示的是一张平面图片。示例附带灯塔插画，星云、衣装和[信浓素体](https://booth.pm/ja/items/6106863)仅作展示。
 
-## Source and permission
+## 使用范围
 
-[Shader](Assets/O3Window/O3Window.shader) · [Editor tool](Assets/O3Window/Editor/O3WindowPanel.cs) · [Tests](Tests/O3WindowCheck.cs)
+Windows PC，Unity 2022.3.22f1，内置渲染管线，Direct3D 11。无需第二台相机、RenderTexture 或运行时脚本。暂不支持 URP、HDRP 和 Quest 独立版。尚未完成 VRChat 客户端、头显、镜面及各类优化插件的实测。
 
-Copyright (c) 2026 Orlando Cao. Source, original Tide illustration and sample geometry are distributed under MIT. You may include them in commercial work. Retain the copyright and permission notice when redistributing copies or substantial portions. Your own pictures and third-party assets keep their own terms.
+[着色器](Assets/O3Window/O3Window.shader)　·　[编辑器工具](Assets/O3Window/Editor/O3WindowPanel.cs)　·　[测试方法](Tests/README.md)
+
+© 2026 Orlando Cao。源码、灯塔插画及示例模型以 MIT 许可发布，允许商用、修改与再分发。请保留版权与许可声明。宣传截图及其展示的作品另见[素材说明](docs/media/README.md)。
