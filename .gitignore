@@ -1,0 +1,16 @@
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Ll]ogs/
+[Bb]uilds/
+UserSettings/
+ProjectSettings/
+Packages/
+O3WindowReport/
+*.csproj
+*.sln
+*.unitypackage
+*.zip
+.vs/
+.DS_Store
+Thumbs.db
